@@ -11,7 +11,7 @@ html,body{margin:0;padding:0}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;
   background:#0b0b0d;color:#f2f2f5;direction:rtl;
-  padding:0 0 calc(100px + env(safe-area-inset-bottom));
+  padding:0 0 calc(112px + env(safe-area-inset-bottom));
   -webkit-text-size-adjust:100%;
 }
 header{padding:20px 16px 8px}
@@ -19,10 +19,7 @@ h1{font-size:20px;line-height:1.35;margin:0 0 8px;font-weight:700}
 .sub{font-size:13.5px;line-height:1.75;color:#a4a4ac;margin:0}
 .sub b{color:#e9c48a;font-weight:600}
 section{padding:0 12px}
-h2{
-  font-size:13px;font-weight:700;color:#e9c48a;margin:26px 4px 10px;
-  display:flex;align-items:center;gap:8px;
-}
+h2{font-size:13px;font-weight:700;color:#e9c48a;margin:26px 4px 10px;display:flex;align-items:center;gap:8px}
 h2 .c2{font-size:11px;color:#7d7d86;font-weight:600;background:#1a1a20;border-radius:999px;padding:2px 8px}
 .item{
   display:flex;align-items:center;gap:10px;width:100%;text-align:right;
@@ -31,62 +28,56 @@ h2 .c2{font-size:11px;color:#7d7d86;font-weight:600;background:#1a1a20;border-ra
   font-size:14.5px;line-height:1.5;min-height:54px;cursor:pointer;
 }
 .item:active{background:#1b1b22}
-.num{
-  flex:0 0 auto;font-size:11.5px;font-variant-numeric:tabular-nums;color:#8b8b95;
-  background:#0d0d11;border:1px solid #262630;border-radius:8px;padding:3px 6px;
-  letter-spacing:.03em;
-}
+.num{flex:0 0 auto;font-size:11.5px;font-variant-numeric:tabular-nums;color:#8b8b95;
+  background:#0d0d11;border:1px solid #262630;border-radius:8px;padding:3px 6px;letter-spacing:.03em}
 .tx{flex:1;min-width:0}
-.tick{
-  flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#35c46a;color:#04150a;
-  font-size:13px;font-weight:700;display:none;align-items:center;justify-content:center;
-}
+.tick{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#35c46a;color:#04150a;
+  font-size:13px;font-weight:700;display:none;align-items:center;justify-content:center}
 .item[aria-pressed="true"]{background:#10231a;border-color:#35c46a}
 .item[aria-pressed="true"] .num{color:#7ee2a3;border-color:#2b6b46}
 .item[aria-pressed="true"] .tick{display:flex}
 .bar{
-  position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;align-items:center;gap:10px;
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  position:fixed;inset-inline:0;bottom:0;z-index:40;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
   background:rgba(16,16,20,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-top:1px solid #26262e;
 }
-.cnt{font-size:13px;color:#c9c9d2;flex:0 0 auto;min-width:74px}
-.btn{
-  flex:1;padding:15px 12px;border-radius:15px;border:0;background:#35c46a;color:#04150a;
-  font-weight:700;font-size:15.5px;font-family:inherit;
-}
+.row1{display:flex;align-items:center;gap:10px}
+.cnt{font-size:13px;color:#c9c9d2;flex:0 0 auto;min-width:70px}
+.state{flex:1;font-size:11.5px;line-height:1.35;text-align:left;color:#8f8f98}
+.state.ok{color:#7ee2a3}
+.state.bad{color:#ff9b8a}
+.btn{flex:1;padding:15px 12px;border-radius:15px;border:0;background:#35c46a;color:#04150a;
+  font-weight:700;font-size:15.5px;font-family:inherit}
 .btn:disabled{background:#242429;color:#6b6b74}
 .btn.ghost{flex:0 0 auto;background:#22222a;color:#c9c9d2;font-weight:600;font-size:13.5px;padding:15px 14px}
-.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;background:rgba(0,0,0,.55)}
-.sheet.open{display:flex}
-.sheet .inner{
-  width:100%;max-height:82vh;overflow:auto;background:#15151a;border-radius:22px 22px 0 0;
-  padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid #2a2a34;
+.done{
+  position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+  background:#0b0b0d;text-align:center;padding:28px;
 }
-.sheet h3{font-size:15px;margin:0 0 6px}
-.sheet p{font-size:12.5px;color:#a6a6ad;margin:0 0 12px;line-height:1.7}
-.sheet textarea{
-  width:100%;min-height:150px;max-height:44vh;background:#0e0e12;color:#e8e8ee;border:1px solid #2c2c36;
-  border-radius:12px;padding:12px;font-size:12.5px;line-height:1.9;font-family:inherit;
-  direction:rtl;resize:none;
+.done.open{display:flex}
+.done .box{max-width:340px}
+.done .big{font-size:56px;line-height:1;margin-bottom:14px}
+.done h3{font-size:19px;margin:0 0 10px}
+.done p{font-size:13.5px;line-height:1.8;color:#a4a4ac;margin:0 0 18px}
+.done button{
+  background:#22222a;color:#e8e8ee;border:0;border-radius:14px;padding:13px 22px;
+  font-size:14px;font-family:inherit;font-weight:600;
 }
-.sheet .acts{display:flex;gap:10px;margin-top:12px}
-.toast{
-  position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));inset-inline:16px;z-index:70;
+.toast{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));inset-inline:16px;z-index:70;
   background:#35c46a;color:#04150a;font-size:13.5px;font-weight:600;text-align:center;
   padding:12px 14px;border-radius:14px;opacity:0;transform:translateY(8px);
-  transition:opacity .18s ease,transform .18s ease;pointer-events:none;
-}
+  transition:opacity .18s ease,transform .18s ease;pointer-events:none}
 .toast.show{opacity:1;transform:translateY(0)}
-.sheet.open ~ .toast{opacity:0 !important;transform:none !important}
-pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12px;margin:12px;direction:ltr;text-align:left;border-radius:10px}
+pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12px;margin:12px;
+  direction:ltr;text-align:left;border-radius:10px}
 </style>
 </head>
 <body>
 <header>
   <h1>٥٠٠ اقتراح لتطبيق الصحة</h1>
-  <p class="sub">خمسمية اقتراح للتطبيق، كل واحد سطر. دوس على اللي يعجبك — تقدر تختار كذا واحد —
-  اختياراتك بتتحفظ لوحدها، وبعدين <b>«انسخ اختياراتي»</b> وابعتلي النص.</p>
+  <p class="sub">دوس على اللي يعجبك — الاختيارات بتتسجل لوحدها وبتوصلني على طول،
+  ومش محتاج تنسخ ولا تبعت حاجة. لما تخلص اضغط <b>«خلصت»</b>.</p>
 </header>
 <main>
 <section><h2>InBody وتكوين الجسم <span class="c2">٥٤</span></h2><button class="item" data-id="001" aria-pressed="false"><span class="num">001</span><span class="tx">تدخل أرقام تقرير InBody بإيدك في شاشة واحدة</span><span class="tick">✓</span></button><button class="item" data-id="002" aria-pressed="false"><span class="num">002</span><span class="tx">تصوّر تقرير الورق والتطبيق يقرأ الأرقام لوحده</span><span class="tick">✓</span></button><button class="item" data-id="003" aria-pressed="false"><span class="num">003</span><span class="tx">كل رقم في التقرير جنبه شرح سطر واحد بالعربي</span><span class="tick">✓</span></button><button class="item" data-id="004" aria-pressed="false"><span class="num">004</span><span class="tx">نسبة الدهون تظهر بلون أخضر أو أصفر أو أحمر حسب المدى</span><span class="tick">✓</span></button><button class="item" data-id="005" aria-pressed="false"><span class="num">005</span><span class="tx">مدى الدهون الطبيعي يتغير مع السن والجنس</span><span class="tick">✓</span></button><button class="item" data-id="006" aria-pressed="false"><span class="num">006</span><span class="tx">الدهون الحشوية بمقياس من ١ لـ ٢٠ مع تفسير</span><span class="tick">✓</span></button><button class="item" data-id="007" aria-pressed="false"><span class="num">007</span><span class="tx">العضلات بالكيلو وبالنسبة للجسم</span><span class="tick">✓</span></button><button class="item" data-id="008" aria-pressed="false"><span class="num">008</span><span class="tx">مية الجسم بنسبة وقولك الطبيعي كام</span><span class="tick">✓</span></button><button class="item" data-id="009" aria-pressed="false"><span class="num">009</span><span class="tx">الـ BMR اللي في التقرير جنب الـ BMR المحسوب</span><span class="tick">✓</span></button><button class="item" data-id="010" aria-pressed="false"><span class="num">010</span><span class="tx">كتلة الدهون بالكيلو مش بالنسبة بس</span><span class="tick">✓</span></button><button class="item" data-id="011" aria-pressed="false"><span class="num">011</span><span class="tx">الكتلة الخالية من الدهون كرقم مستقل</span><span class="tick">✓</span></button><button class="item" data-id="012" aria-pressed="false"><span class="num">012</span><span class="tx">مؤشر كتلة العضلات الهيكلية مع المدى</span><span class="tick">✓</span></button><button class="item" data-id="013" aria-pressed="false"><span class="num">013</span><span class="tx">نسبة العضلات للدهون كرقم واحد</span><span class="tick">✓</span></button><button class="item" data-id="014" aria-pressed="false"><span class="num">014</span><span class="tx">عمر الجسم اللي في التقرير مع شرحه</span><span class="tick">✓</span></button><button class="item" data-id="015" aria-pressed="false"><span class="num">015</span><span class="tx">درجة InBody مع معنى الرقم</span><span class="tick">✓</span></button><button class="item" data-id="016" aria-pressed="false"><span class="num">016</span><span class="tx">التوزيع الإقليمي: دراعات ورجلين وجذع كأشرطة</span><span class="tick">✓</span></button><button class="item" data-id="017" aria-pressed="false"><span class="num">017</span><span class="tx">مقارنة الدراعات اليمين والشمال للتوازن</span><span class="tick">✓</span></button><button class="item" data-id="018" aria-pressed="false"><span class="num">018</span><span class="tx">البروتين والمعادن كأرقام صغيرة تحت</span><span class="tick">✓</span></button><button class="item" data-id="019" aria-pressed="false"><span class="num">019</span><span class="tx">نسبة المية داخل الخلية وخارجها</span><span class="tick">✓</span></button><button class="item" data-id="020" aria-pressed="false"><span class="num">020</span><span class="tx">تنبيه لو فيه انتفاخ أو احتباس مية</span><span class="tick">✓</span></button><button class="item" data-id="021" aria-pressed="false"><span class="num">021</span><span class="tx">تاريخ كل تحليل مع إمكانية تعديله</span><span class="tick">✓</span></button><button class="item" data-id="022" aria-pressed="false"><span class="num">022</span><span class="tx">تحذف تحليل غلط من السجل</span><span class="tick">✓</span></button><button class="item" data-id="023" aria-pressed="false"><span class="num">023</span><span class="tx">تضيف صورة تقرير الورق مع التحليل</span><span class="tick">✓</span></button><button class="item" data-id="024" aria-pressed="false"><span class="num">024</span><span class="tx">ملاحظة حرة مع كل تحليل (مثلاً قبل الفطار)</span><span class="tick">✓</span></button><button class="item" data-id="025" aria-pressed="false"><span class="num">025</span><span class="tx">سجل كل التحاليل في قائمة مرتبة بالأحدث</span><span class="tick">✓</span></button><button class="item" data-id="026" aria-pressed="false"><span class="num">026</span><span class="tx">مقارنة آخر تحليلين جنب بعض بالأرقام</span><span class="tick">✓</span></button><button class="item" data-id="027" aria-pressed="false"><span class="num">027</span><span class="tx">الفرق بين التحليلين بالكيلو والنسبة</span><span class="tick">✓</span></button><button class="item" data-id="028" aria-pressed="false"><span class="num">028</span><span class="tx">سهم أخضر أو أحمر جنب كل رقم اتغير</span><span class="tick">✓</span></button><button class="item" data-id="029" aria-pressed="false"><span class="num">029</span><span class="tx">رسم بياني لكل مؤشر لوحده</span><span class="tick">✓</span></button><button class="item" data-id="030" aria-pressed="false"><span class="num">030</span><span class="tx">تختار المؤشرات اللي تظهر واللي تتخفي</span><span class="tick">✓</span></button><button class="item" data-id="031" aria-pressed="false"><span class="num">031</span><span class="tx">مؤشر مخصص تضيفه بنفسك (مثلاً كورتيزول)</span><span class="tick">✓</span></button><button class="item" data-id="032" aria-pressed="false"><span class="num">032</span><span class="tx">هدف لكل مؤشر (دهون ١٥٪، حشوية أقل من ٨)</span><span class="tick">✓</span></button><button class="item" data-id="033" aria-pressed="false"><span class="num">033</span><span class="tx">شريط تقدم لكل مؤشر ناحية هدفه</span><span class="tick">✓</span></button><button class="item" data-id="034" aria-pressed="false"><span class="num">034</span><span class="tx">تنبيه لو الدهون الحشوية عدت ١٠</span><span class="tick">✓</span></button><button class="item" data-id="035" aria-pressed="false"><span class="num">035</span><span class="tx">احتفال صغير لما الحشوية تنزل تحت ٨</span><span class="tick">✓</span></button><button class="item" data-id="036" aria-pressed="false"><span class="num">036</span><span class="tx">توقع تاريخ الوصول للهدف حسب معدل التغيير</span><span class="tick">✓</span></button><button class="item" data-id="037" aria-pressed="false"><span class="num">037</span><span class="tx">تقدير نسبة الدهون من الوزن والطول لو مفيش InBody</span><span class="tick">✓</span></button><button class="item" data-id="038" aria-pressed="false"><span class="num">038</span><span class="tx">تحويل نسبة الدهون لكيلو بضغطة</span><span class="tick">✓</span></button><button class="item" data-id="039" aria-pressed="false"><span class="num">039</span><span class="tx">عرض العضلات والدهون كأشرطة مكدسة</span><span class="tick">✓</span></button><button class="item" data-id="040" aria-pressed="false"><span class="num">040</span><span class="tx">خريطة جسم بسيطة بألوان لكل منطقة</span><span class="tick">✓</span></button><button class="item" data-id="041" aria-pressed="false"><span class="num">041</span><span class="tx">تبديل بين النسبة المئوية والكيلو في كل الأرقام</span><span class="tick">✓</span></button><button class="item" data-id="042" aria-pressed="false"><span class="num">042</span><span class="tx">تقرير طبيب جاهز للتصدير PDF</span><span class="tick">✓</span></button><button class="item" data-id="043" aria-pressed="false"><span class="num">043</span><span class="tx">تذكير تعيد التحليل كل شهر</span><span class="tick">✓</span></button><button class="item" data-id="044" aria-pressed="false"><span class="num">044</span><span class="tx">تسألك لو عايز تسجل تحليل جديد لما تفتح القسم</span><span class="tick">✓</span></button><button class="item" data-id="045" aria-pressed="false"><span class="num">045</span><span class="tx">مقارنة تحليلك بمدى طبيعي للسن بتاعك</span><span class="tick">✓</span></button><button class="item" data-id="046" aria-pressed="false"><span class="num">046</span><span class="tx">شرح مبسط: «دهونك أعلى من الطبيعي بـ ٤٪»</span><span class="tick">✓</span></button><button class="item" data-id="047" aria-pressed="false"><span class="num">047</span><span class="tx">تحليل مكتوب: أقوى حاجة وأضعف حاجة في جسمك</span><span class="tick">✓</span></button><button class="item" data-id="048" aria-pressed="false"><span class="num">048</span><span class="tx">نصيحة واحدة مبنية على أضعف مؤشر</span><span class="tick">✓</span></button><button class="item" data-id="049" aria-pressed="false"><span class="num">049</span><span class="tx">حساب الدهون اللي محتاج تخسرها للوصول للمدى</span><span class="tick">✓</span></button><button class="item" data-id="050" aria-pressed="false"><span class="num">050</span><span class="tx">حساب العضلات اللي محتاج تكسبها للهدف</span><span class="tick">✓</span></button><button class="item" data-id="051" aria-pressed="false"><span class="num">051</span><span class="tx">معدل التغيير الأسبوعي في الدهون والعضلات</span><span class="tick">✓</span></button><button class="item" data-id="052" aria-pressed="false"><span class="num">052</span><span class="tx">كشف الثبات: لاحظت إن الوزن واقف ٣ أسابيع</span><span class="tick">✓</span></button><button class="item" data-id="053" aria-pressed="false"><span class="num">053</span><span class="tx">خط زمني لكل تحليل بنقطة وملاحظة</span><span class="tick">✓</span></button><button class="item" data-id="054" aria-pressed="false"><span class="num">054</span><span class="tx">مشاركة تحليل واحد كصورة مع حد</span><span class="tick">✓</span></button></section>
@@ -111,34 +102,40 @@ pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12
 </main>
 
 <div class="bar">
-  <span class="cnt" id="cnt">٠ اختيار</span>
-  <button class="btn ghost" id="clear" type="button">مسح</button>
-  <button class="btn" id="send" type="button" disabled>انسخ اختياراتي</button>
-</div>
-
-<div class="sheet" id="sheet">
-  <div class="inner">
-    <h3 id="sheetTitle">تم نسخ اختياراتك ✅</h3>
-    <p id="sheetHint">الصقها في الشات وابعتلي. لو النسخ ماشتغلش، اضغط على النص تحت وانسخه بصباعك.</p>
-    <textarea id="out" readonly></textarea>
-    <div class="acts">
-      <button class="btn" id="share" type="button" style="display:none">مشاركة</button>
-      <button class="btn ghost" id="close" type="button" style="flex:1">تمام</button>
-    </div>
+  <div class="row1">
+    <span class="cnt" id="cnt">٠ اختيار</span>
+    <span class="state" id="state">لسه مفيش اختيارات</span>
+    <button class="btn ghost" id="clear" type="button">مسح</button>
+    <button class="btn" id="doneBtn" type="button" style="flex:0 0 auto;padding:14px 18px">خلصت</button>
   </div>
 </div>
-<div class="toast" id="toast">تم النسخ</div>
+
+<div class="done" id="done">
+  <div class="box">
+    <div class="big">✅</div>
+    <h3 id="doneTitle">اتسجلت اختياراتك</h3>
+    <p id="doneText">اختياراتك وصلت. مش محتاج تعمل حاجة تانية.</p>
+    <button id="back" type="button">رجوع للصفحة</button>
+  </div>
+</div>
+<div class="toast" id="toast">اتسجل ✓</div>
 
 <script>
 (function(){
   var TOTAL = 500;
+  var FORM_ID = '1FAIpQLSf-n01n6zTiyNU7YPGMZcqfwE7nhSAkXLnik5MVvfLG8P4v6Q';
+  var ENTRY = 'entry.1703356323';
+  var ENDPOINT = 'https://docs.google.com/forms/d/e/' + FORM_ID + '/formResponse';
+  var LS_KEY = 'health_picks_v1';
+  var LS_CLIENT = 'health_client_v1';
+
   var sel = new Set();
   var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
   var cntEl = document.getElementById('cnt');
-  var sendBtn = document.getElementById('send');
+  var stateEl = document.getElementById('state');
   var clearBtn = document.getElementById('clear');
-  var sheet = document.getElementById('sheet');
-  var outEl = document.getElementById('out');
+  var doneBtn = document.getElementById('doneBtn');
+  var doneOverlay = document.getElementById('done');
   var toast = document.getElementById('toast');
   var LS_KEY = 'health_picks_v1';
   function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(Array.from(sel))); } catch(e){} }
@@ -151,72 +148,110 @@ pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12
       });
     } catch(e){}
   }
+  var snapTimer = null;
+  var lastOk = 0;
+
+  function clientId(){
+    var c = null;
+    try { c = localStorage.getItem(LS_CLIENT); } catch(e){}
+    if (!c) {
+      c = '';
+      var abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+      for (var i=0;i<5;i++) c += abc[Math.floor(Math.random()*abc.length)];
+      try { localStorage.setItem(LS_CLIENT, c); } catch(e){}
+    }
+    return c;
+  }
+  var CLIENT = clientId();
 
   function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function clock(){
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    var hh = h % 12; if (hh === 0) hh = 12;
+    return arNum(hh) + ':' + arNum(m < 10 ? '0' + m : m);
+  }
+  function save(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(Array.from(sel))); } catch(e){}
+  }
+  function restore(){
+    try {
+      var raw = localStorage.getItem(LS_KEY); if (!raw) return;
+      JSON.parse(raw).forEach(function(id){
+        var el = document.querySelector('.item[data-id="' + id + '"]');
+        if (el) { sel.add(id); el.setAttribute('aria-pressed','true'); }
+      });
+    } catch(e){}
+  }
+
+  function post(payload){
+    var body = ENTRY + '=' + encodeURIComponent(payload);
+    if (navigator.sendBeacon) {
+      try {
+        var ok = navigator.sendBeacon(ENDPOINT, new Blob([body], {type:'application/x-www-form-urlencoded'}));
+        if (ok) return Promise.resolve('beacon');
+      } catch(e){}
+    }
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: body,
+      keepalive: true
+    }).then(function(){ return 'fetch'; });
+  }
+
+  function mark(ok){
+    if (ok) {
+      lastOk = Date.now();
+      stateEl.className = 'state ok';
+      stateEl.textContent = 'اتسجل ✓ ' + clock();
+    } else {
+      stateEl.className = 'state bad';
+      stateEl.textContent = 'مش قادر يسجل — هجرّب تاني';
+      setTimeout(function(){ sendSnap(); }, 4000);
+    }
+  }
+
+  function textOf(id){
+    var el = document.querySelector('.item[data-id="' + id + '"]');
+    var t = el ? el.querySelector('.tx').textContent : '';
+    return t.replace(/[\r\n]+/g, ' ').replace(/\|/g, '/');
+  }
+
+  function sendPick(id, on){
+    var payload = CLIENT + '|' + (on ? 'tap' : 'untap') + '|' + id + '|' + textOf(id);
+    post(payload).then(function(){ mark(true); }).catch(function(){ mark(false); });
+  }
+
+  function sendSnap(){
+    var ids = Array.from(sel).sort();
+    var payload = CLIENT + '|snap|' + ids.length + '|' + ids.join(',');
+    post(payload).then(function(){ mark(true); }).catch(function(){ mark(false); });
+  }
+
+  function scheduleSnap(){
+    if (snapTimer) clearTimeout(snapTimer);
+    snapTimer = setTimeout(sendSnap, 1500);
+  }
+
   function refresh(){
     var n = sel.size;
     cntEl.textContent = arNum(n) + ' اختيار';
-    sendBtn.disabled = n === 0;
-    sendBtn.textContent = n ? 'انسخ اختياراتي (' + arNum(n) + ')' : 'انسخ اختياراتي';
+    doneBtn.textContent = 'خلصت' + (n ? ' (' + arNum(n) + ')' : '');
+    doneBtn.disabled = n === 0;
+    if (n === 0 && lastOk === 0) { stateEl.className = 'state'; stateEl.textContent = 'لسه مفيش اختيارات'; }
   }
+
   function toggle(el){
     var id = el.getAttribute('data-id');
-    if (sel.has(id)) { sel.delete(id); el.setAttribute('aria-pressed','false'); }
-    else { sel.add(id); el.setAttribute('aria-pressed','true'); }
+    var on = !sel.has(id);
+    if (on) { sel.add(id); el.setAttribute('aria-pressed','true'); }
+    else { sel.delete(id); el.setAttribute('aria-pressed','false'); }
     refresh(); save();
-  }
-  function picksText(){
-    var ids = Array.from(sel).sort();
-    if (!ids.length) return '';
-    var lines = ids.map(function(id){
-      var el = document.querySelector('.item[data-id="' + id + '"]');
-      return id + ' · ' + el.querySelector('.tx').textContent;
-    });
-    return 'اختياراتي (' + arNum(ids.length) + '):\n' + lines.join('\n');
-  }
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(function(){ toast.classList.remove('show'); }, 1800);
-  }
-  function legacyCopy(text){
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly','');
-    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  function openSheet(text, copied){
-    outEl.value = text;
-    document.getElementById('sheetTitle').textContent = copied ? 'تم نسخ اختياراتك ✅' : 'اختياراتك جاهزة — انسخها';
-    document.getElementById('sheetHint').textContent = copied
-      ? 'الصقها في الشات وابعتلي. النص موجود تحت كمان لو احتجت.'
-      : 'اضغط على النص تحت وانسخه بصباعك، وبعدين ابعتلي.';
-    var shareBtn = document.getElementById('share');
-    if (navigator.share) {
-      shareBtn.style.display = '';
-      shareBtn.onclick = function(){ navigator.share({ title: 'اختياراتي', text: text }).catch(function(){}); };
-    }
-    sheet.classList.add('open');
-    setTimeout(function(){ outEl.select(); }, 60);
-  }
-  function doCopy(){
-    var text = picksText();
-    if (!text) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){
-        showToast('تم النسخ'); openSheet(text, true);
-      }).catch(function(){
-        var ok = legacyCopy(text);
-        showToast(ok ? 'تم النسخ' : 'انسخ النص من هنا'); openSheet(text, ok);
-      });
-      return;
-    }
-    var ok = legacyCopy(text);
-    showToast(ok ? 'تم النسخ' : 'انسخ النص من هنا'); openSheet(text, ok);
+    stateEl.className = 'state'; stateEl.textContent = 'بيتسجل…';
+    sendPick(id, on);
+    scheduleSnap();
   }
 
   document.addEventListener('click', function(e){
@@ -224,14 +259,40 @@ pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12
     if (el) { e.preventDefault(); toggle(el); }
   }, false);
 
-  sendBtn.addEventListener('click', doCopy);
   clearBtn.addEventListener('click', function(){
     sel.clear();
     items.forEach(function(el){ el.setAttribute('aria-pressed','false'); });
-    refresh(); save();
+    refresh(); save(); save();
+    stateEl.className = 'state'; stateEl.textContent = 'بيتسجل…';
+    post(CLIENT + '|clear|0|').then(function(){ mark(true); }).catch(function(){ mark(false); });
   });
-  document.getElementById('close').addEventListener('click', function(){ sheet.classList.remove('open'); });
-  sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.classList.remove('open'); });
+
+  doneBtn.addEventListener('click', function(){
+    var ids = Array.from(sel).sort();
+    var payload = CLIENT + '|done|' + ids.length + '|' + ids.join(',');
+    stateEl.className = 'state'; stateEl.textContent = 'بيتسجل…';
+    post(payload).then(function(){
+      mark(true);
+      document.getElementById('doneTitle').textContent = 'اتسجلت اختياراتك (' + arNum(ids.length) + ')';
+      document.getElementById('doneText').textContent = 'اختياراتك وصلت ومعاها أرقامها. مش محتاج تنسخ ولا تبعت حاجة تانية.';
+      doneOverlay.classList.add('open');
+    }).catch(function(){
+      mark(false);
+      document.getElementById('doneTitle').textContent = 'مش عارف أسجل';
+      document.getElementById('doneText').textContent = 'اتأكد إن في نت وجرب «خلصت» تاني. اختياراتك محفوظة على الصفحة.';
+      doneOverlay.classList.add('open');
+    });
+  });
+
+  document.getElementById('back').addEventListener('click', function(){ doneOverlay.classList.remove('open'); });
+
+  window.addEventListener('beforeunload', function(){
+    if (sel.size) {
+      try { navigator.sendBeacon(ENDPOINT, new Blob([ENTRY + '=' + encodeURIComponent(CLIENT + '|bye|' + sel.size + '|' + Array.from(sel).sort().join(','))], {type:'application/x-www-form-urlencoded'})); } catch(e){}
+    }
+  });
+
+  restore();
   restore();
   refresh();
 
@@ -242,16 +303,15 @@ pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12
       lines.push('sections=' + document.querySelectorAll('section').length);
       var ids = items.map(function(el){ return el.getAttribute('data-id'); });
       lines.push('unique_ids=' + new Set(ids).size);
-      lines.push('first_id=' + ids[0] + ' last_id=' + ids[ids.length-1]);
+      lines.push('client=' + CLIENT);
+      lines.push('endpoint=' + ENDPOINT);
+      lines.push('entry=' + ENTRY);
       var t = items[0], a = items[44], b = items[166];
       toggle(t); toggle(a); toggle(b);
       lines.push('picks_count=' + sel.size);
-      lines.push('picks_text=' + JSON.stringify(picksText()));
+      lines.push('payload_sample=' + JSON.stringify(CLIENT + '|tap|' + t.getAttribute('data-id') + '|' + textOf(t.getAttribute('data-id'))));
       toggle(t); toggle(a); toggle(b);
-      lines.push('localStorage_ok=' + (function(){try{localStorage.setItem('t','1');localStorage.removeItem('t');return true}catch(e){return false}})());
-      lines.push('clipboard_api=' + !!(navigator.clipboard && navigator.clipboard.writeText));
-      lines.push('share_api=' + !!navigator.share);
-      lines.push('secure=' + window.isSecureContext);
+      lines.push('beacon=' + !!navigator.sendBeacon);
       lines.push('scrollW=' + document.documentElement.scrollWidth + ' viewW=' + innerWidth);
       var pre = document.createElement('pre');
       pre.id = 'st'; pre.textContent = lines.join('\n');
