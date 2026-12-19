@@ -293,8 +293,12 @@ pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12
   });
 
   restore();
-  restore();
   refresh();
+  if (sel.size) {
+    stateEl.className = 'state';
+    stateEl.textContent = 'بيتسجل…';
+    sendSnap();
+  }
 
   if (location.hash.indexOf('selftest') >= 0) {
     var lines = [];
